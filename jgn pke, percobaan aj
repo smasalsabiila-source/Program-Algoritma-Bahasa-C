@@ -1,0 +1,35 @@
+// Merge Sort - O(n log n), butuh array bantu
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <sys/resource.h>
+
+int *tmp;
+
+void msort(int *a, int l, int r) {
+    if (l >= r) return;
+    int m = (l + r) / 2, i = l, j = m + 1, k = l;
+    msort(a, l, m);
+    msort(a, m + 1, r);
+    while (i <= m && j <= r) tmp[k++] = a[i] <= a[j] ? a[i++] : a[j++];
+    while (i <= m) tmp[k++] = a[i++];
+    while (j <= r) tmp[k++] = a[j++];
+    for (k = l; k <= r; k++) a[k] = tmp[k];
+}
+
+int main(int argc, char *argv[]) {
+    int n = atoi(argv[1]);
+    int *a = malloc(n * sizeof(int));
+    tmp = malloc(n * sizeof(int));
+    srand(42);
+    for (int i = 0; i < n; i++) a[i] = rand();
+
+    clock_t t = clock();
+    msort(a, 0, n - 1);
+    double ms = (double)(clock() - t) * 1000 / CLOCKS_PER_SEC;
+
+    struct rusage r; getrusage(RUSAGE_SELF, &r);
+    printf("%d %.2f %ld\n", n, ms, r.ru_maxrss);
+    free(a); free(tmp);
+    return 0;
+}
