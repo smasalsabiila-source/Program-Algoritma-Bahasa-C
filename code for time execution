@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <time.h>
+
+void function() {
+    for (int i = 0; i < 2000000000; i++) {
+        int result = i +1;
+    }
+}
+int main (void){
+    clock_t start, end;
+    double time;
+
+    start = clock();
+
+    function();
+
+    end = clock();
+
+    time = (double) (end - start) / CLOCKS_PER_SEC;
+
+    printf("Execution Time:\n%fs\n", time);
+    return 0;
+}
