@@ -1,0 +1,47 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <sys/resource.h>
+
+void merge_range(int arr[], int temp[], int left, int mid, int right) {
+    int i = left, j = mid + 1, k = left;
+    while (i <= mid && j <= right) {
+        temp[k++] = (arr[i] <= arr[j]) ? arr[i++] : arr[j++];
+    }
+    while (i <= mid) temp[k++] = arr[i++];
+    while (j <= right) temp[k++] = arr[j++];
+    memcpy(arr + left, temp + left, (size_t)(right - left + 1) * sizeof(int));
+}
+
+void merge_sort(int arr[], int temp[], int left, int right) {
+    if (left >= right) return;
+    int mid = left + (right - left) / 2;
+    merge_sort(arr, temp, left, mid);
+    merge_sort(arr, temp, mid + 1, right);
+    merge_range(arr, temp, left, mid, right);
+}
+
+int main(void) {
+    int n = 5000;
+    int *data = malloc((size_t)n * sizeof(int));
+    int *temp = malloc((size_t)n * sizeof(int));
+    if (!data || !temp) return 1;
+    for (int i = 0; i < n; i++) {
+        data[i] = rand() % 100000;
+    }
+
+    clock_t mulai = clock();
+    merge_sort(data, temp, 0, n - 1);
+    clock_t selesai = clock();
+
+    struct rusage usage;
+    getrusage(RUSAGE_SELF, &usage);
+    double time = (double)(selesai - mulai) / CLOCKS_PER_SEC;
+    size_t memory_array = (size_t)n * sizeof(int) * 2;
+
+    printf("%d\n %.6f detik\n %zu bytes\n %ld KB\n", n, time, memory_array, usage.ru_maxrss);
+    free(temp);
+    free(data);
+    return 0;
+}
