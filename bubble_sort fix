@@ -1,0 +1,56 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <sys/resource.h>
+
+void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+void bubbleSort(int arr[], int n) {
+    for (int q = 0; q < n - 1; q++) {
+        for (int w = 0; w < n - q - 1; w++) {
+            if (arr[w] > arr[w + 1]) {
+                swap(&arr[w], &arr[w + 1]);
+            }
+        }
+    }
+}
+
+void ujiBubbleSort(int n) {
+    int *arr = (int *)malloc(n * sizeof(int));
+
+    // bikin data acak 
+    for (int i = 0; i < n; i++) {
+        arr[i] = rand();
+    }
+
+    // ukur waktu eksekusi 
+    clock_t start = clock();
+    bubbleSort(arr, n);
+    clock_t end = clock();
+
+    double waktu_detik = (double)(end - start) / CLOCKS_PER_SEC;
+
+    struct rusage usage;
+    getrusage(RUSAGE_SELF, &usage);
+
+    printf("UKURAN DATA: %d\n", n);
+    printf("BUBBLE SORT\n");
+    printf("Waktu eksekusi : %f detik\n", waktu_detik);
+    printf("Penggunaan Mem : %ld KB\n\n", usage.ru_maxrss);
+
+    free(arr);
+}
+
+int main() {
+    srand(time(0));
+
+    ujiBubbleSort(5000);
+    ujiBubbleSort(10000);
+    ujiBubbleSort(20000);
+
+    return 0;
+}
