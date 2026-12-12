@@ -40,7 +40,7 @@ void ujiBubbleSort(int n) {
     printf("UKURAN DATA: %d\n", n);
     printf("BUBBLE SORT\n");
     printf("Waktu eksekusi : %f detik\n", waktu_detik);
-    printf("Penggunaan Mem : %ld KB\n\n", usage.ru_maxrss);
+    printf("Penggunaan Memori : %ld KB\n\n", usage.ru_maxrss);
 
     free(arr);
 }
