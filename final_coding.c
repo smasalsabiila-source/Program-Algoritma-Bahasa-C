@@ -6,7 +6,7 @@ void bubbleSort(int arr[], int n) {
   for (int q = 0; q < n - 1; q++) {
       for (int w = 0; w < n - q - 1; w++) {
             if (arr[w] > arr[w + 1]) {
-                int temp = arr [w];
+                int temp = arr[w];
                 arr[w] = arr[w + 1];
                 arr[w + 1] = temp;
             }
@@ -15,7 +15,7 @@ void bubbleSort(int arr[], int n) {
 }
 
 void insertion_sort(int arr[], int n) {
-    for (int i = i; i < n; i++) {
+    for (int i = 1; i < n; i++) {
         int key = arr[i];
         int j;
 
@@ -54,7 +54,7 @@ int main() {
         unsigned long memori;
 
         for (int i = 0; i < n; i++) {
-            asli [i] = rand() % 10000;
+            asli[i] = rand() % 10000;
         }
 
         printf("Jumlah Data: %d\n", n);
@@ -71,14 +71,14 @@ int main() {
         insertion_sort(arr, n);
         waktu = (double)(clock() - mulai) / CLOCKS_PER_SEC;
         memori = sizeof(arr) + 4 * sizeof(int) + sizeof(mulai) + sizeof(waktu);
-        printf("[Insertion Sort] Waktu: %f detik | Memori; %lu byte\n", waktu, memori);
+        printf("[Insertion Sort] Waktu: %f detik | Memori: %lu byte\n", waktu, memori);
 
         for (int i = 0; i < n; i++) arr[i] = asli[i];
         mulai = clock();
         selection_sort(arr, n);
         waktu = (double)(clock() - mulai) / CLOCKS_PER_SEC;
         memori = sizeof(arr) + 5 * sizeof(int) + sizeof(mulai) + sizeof(waktu);
-        printf("[Selection Sort] Waktu; %f detik | Memori: %lu byte\n\n", waktu, memori);
+        printf("[Selection Sort] Waktu: %f detik | Memori: %lu byte\n\n", waktu, memori);
     }
     
     return 0;
