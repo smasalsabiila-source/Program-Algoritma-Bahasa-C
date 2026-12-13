@@ -1,0 +1,54 @@
+//time execution
+#include <stdio.h>
+#include <time.h>
+
+void function() {
+    for (int i = 0; i < 2000000000; i++) {
+        int result = i +1;
+    }
+}
+int main (void){
+    clock_t start, end;
+    double time;
+
+    start = clock();
+
+    function();
+
+    end = clock();
+
+    time = (double) (end - start) / CLOCKS_PER_SEC;
+
+    printf("Execution Time:\n%fs\n", time);
+    return 0;
+}
+
+
+//memory
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/resource.h>
+#include <string.h>
+#include <unistd.h>
+
+long get_mem_usage(){
+    struct rusage myusage;
+
+    getrusage(RUSAGE_SELF, &myusage);
+    return myusage.ru_maxrss;
+}
+
+int main (){
+    long baseline = get_mem_usage();
+
+    for (int i = 0; i < 100; i++) {
+        char *p = malloc(1024 * 100);
+        if (p == NULL) {
+            return EXIT_FAILURE;
+        }
+        printf("usage: %ld + %ld\n", baseline, get_mem_usage() - baseline);
+        free(p);
+    }
+
+    return EXIT_SUCCESS;
+}
